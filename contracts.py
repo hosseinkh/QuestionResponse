@@ -1,5 +1,17 @@
-from pydantic import BaseModel
-
+from pydantic import BaseModel,Field
+from typing import Optional,Dict,Any
 class DocumentText(BaseModel):
     text: str
     file_name:str
+    
+class Chunk(BaseModel):
+    chunk_id:str
+    text:str
+    file_name:str
+    source:str
+    
+class Hit(BaseModel):
+    id: str
+    document: str
+    similarity: float = Field(ge=0.0,le=1.0)
+    metadata:Optional[Dict[str,Any]]

@@ -50,5 +50,5 @@ def folder_parser(path : str="Resources") -> List[DocumentText]:
     
     return extracted_docs
         
-        
+     
     
