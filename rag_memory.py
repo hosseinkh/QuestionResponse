@@ -1,4 +1,4 @@
-from typing import Optional,Dict,Any
+from typing import Optional,Dict,Any,List
 import chromadb
 import pathlib
 import os
@@ -7,7 +7,7 @@ from chromadb.utils import embedding_functions
 import uuid
 from contracts import Hit
 
-embed = embedding_functions.DefaultEmbeddingFunction
+embed = embedding_functions.DefaultEmbeddingFunction()
 _client = None
 _collection = None
 
@@ -44,6 +44,7 @@ def restore_memory():
 def _embed(text):
     text = [text]
     embedding_text = embed(text)[0]
+    return embedding_text
     
 def upsert_text(text: str, record_id: Optional[str]= None, metadata : Optional[Dict[str,Any]]=None) -> str:
     init()
@@ -52,7 +53,7 @@ def upsert_text(text: str, record_id: Optional[str]= None, metadata : Optional[D
     doc_id = record_id or str(uuid.uuid4())
     
     _collection.upsert(
-        ids = [id],
+        ids = [doc_id],
         documents = [text],
         embeddings = [embed_text],
         metadatas = [metadata]
