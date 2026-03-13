@@ -7,7 +7,7 @@ import uuid
 def divide_sentence(document: DocumentText, logger = None) -> Dict[str, List[str]]:
     text = document.text
     sentences = re.split(r'(?<=[.!?])\s+', text)
-    print("from divide_sentence", sentences)
+    #print("from divide_sentence", sentences)
     return {document.file_name: sentences}
     
 

@@ -7,7 +7,7 @@ def test_divide_sentence(documentText: DocumentText = DocumentText(text = "Hello
     assert dict_list["dic1.pdf"] == ["Hello!", "This is Hossein.", "How are you?"]
     
 def test_chunking():
-    print("start test_chunking")
+    #print("start test_chunking")
     documentDict = {"doc1.pdf": ["Hello!", "This is Hossein.", "How are you?"]}
     chunks = chunking(doc_sentence=documentDict, chunk_size=10, overlap_size=2)
     assert chunks["doc1.pdf"][0] == "Hello!"

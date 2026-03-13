@@ -6,6 +6,7 @@ import shutil
 from chromadb.utils import embedding_functions
 import uuid
 from contracts import Hit
+from api.config import RAG_TOP_K
 
 embed = embedding_functions.DefaultEmbeddingFunction()
 _client = None
@@ -61,7 +62,7 @@ def upsert_text(text: str, record_id: Optional[str]= None, metadata : Optional[D
     return doc_id
 
 
-def similar(query:str, k:int = 3, where : Optional[Dict[str, Any]]=None) -> List[Hit]:
+def similar(query:str, k:int = RAG_TOP_K, where : Optional[Dict[str, Any]]=None) -> List[Hit]:
     query_embed = _embed(query)
     results = _collection.query(
         query_embeddings = [query_embed],
@@ -70,10 +71,10 @@ def similar(query:str, k:int = 3, where : Optional[Dict[str, Any]]=None) -> List
         include = ['documents','distances','metadatas']    
     )
     
-    ids = results.get(ids,[[]])
-    documents = results.get(documents,[[]])
-    distances = results.get(distances,[[]])
-    metadatas = results.get(metadatas,[[]])
+    ids = results.get("ids",[[]])[0]
+    documents = results.get("documents",[[]])[0]
+    distances = results.get("distances",[[]])[0]
+    metadatas = results.get("metadatas",[[]])[0]
     
     hits = []
     for i in range(len(ids)):
@@ -81,7 +82,7 @@ def similar(query:str, k:int = 3, where : Optional[Dict[str, Any]]=None) -> List
         hits.append(Hit(
             id = ids[i],
             document = documents[i],
-            distance = distances[i],
+            similarity = similarity,
             metadata = metadatas[i],
             )
         )
