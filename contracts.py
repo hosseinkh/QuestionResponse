@@ -21,5 +21,11 @@ class LLMAnswer(BaseModel):
     cause: str
     confidence: float = Field(ge =0.0, le=1.0)
     source:str
+    
+class RouteDecision(BaseModel):
+    intent: str
+    domain: str
+    tool:str
+    confidence:float = Field(ge=0.0, le = 1.0)
 
     
